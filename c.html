@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoy DJ challenge</title>
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; color: #fff; background: #5B4BF2; margin: 0; text-align: center; }
+  main { max-width: 440px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 34px; margin: 0 0 8px; }
+  p { font-size: 18px; margin: 8px 0 24px; }
+  .btn { display: block; margin: 12px 0; padding: 16px; border-radius: 16px; font-size: 20px; font-weight: 700; text-decoration: none; }
+  .go { background: #22C55E; color: #fff; }
+  .get { background: #FFC21C; color: #3A2600; }
+  .small { font-size: 14px; opacity: 0.85; margin-top: 32px; }
+  code { display: block; word-break: break-all; background: rgba(0,0,0,0.25); border-radius: 10px; padding: 10px; font-size: 13px; margin-top: 8px; }
+  a.plain { color: #fff; }
+</style>
+</head>
+<body>
+<main>
+<h1>Decoy DJ</h1>
+<p id="msg">A friend challenged you to beat their score on the same clues.</p>
+<a class="btn go" id="open" href="#">Open in Decoy DJ</a>
+<a class="btn get" href="https://apps.apple.com/app/id6842027639">Get the app</a>
+<div class="small" id="fallback">
+  <div>Button not working? Copy this code, open the app, tap Head-to-Head and paste it:</div>
+  <code id="code"></code>
+</div>
+<p class="small"><a class="plain" href="index.html">About Decoy DJ</a></p>
+</main>
+<script>
+  var raw = new URLSearchParams(location.search).get('code') || '';
+  var ok = /^DDJ-\d{1,6}-[0-9a-z]{5,50}$/i.test(raw);
+  if (ok) {
+    document.getElementById('open').href = 'decoydj://challenge?code=' + encodeURIComponent(raw);
+    document.getElementById('code').textContent = raw;
+  } else {
+    document.getElementById('msg').textContent = "This challenge link looks incomplete. Ask your friend to send it again.";
+    document.getElementById('open').style.display = 'none';
+    document.getElementById('fallback').style.display = 'none';
+  }
+</script>
+</body>
+</html>
